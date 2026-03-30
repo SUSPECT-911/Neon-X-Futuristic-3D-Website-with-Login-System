@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEONX | Futuristic 3D Website</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loader" class="loader-container">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+  <div id="nav-overlay" class="nav-overlay"></div>
+
+  <nav class="glass-nav">
+    <div class="logo">NEON<span class="accent">X</span></div>
+    
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="nav-content" id="nav-content">
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#about">About</a></li>
+        <li id="protected-link" style="display: none;"><a href="#dashboard">Dashboard</a></li>
+      </ul>
+      <div class="auth-buttons">
+        <div id="user-info" style="display: none;" class="user-info-box">
+          <span id="user-name-display" class="user-name"></span>
+          <button id="logout-btn" class="btn outline-btn">Logout</button>
+        </div>
+        <div id="auth-actions" class="auth-actions-box">
+          <button id="nav-login-btn" class="btn text-btn">Login</button>
+          <button id="nav-signup-btn" class="btn glow-btn">Sign Up</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home" class="hero section">
+      <div class="hero-content floating">
+        <h1 class="glitch" data-text="WELCOME TO THE FUTURE">WELCOME TO THE FUTURE</h1>
+        <p>Experience the next generation of web design with immersive 3D interfaces, dynamic physics, and stunning glassmorphism.</p>
+        <button class="btn giant-glow-btn" onclick="document.getElementById('features').scrollIntoView({behavior: 'smooth'})">Get Started</button>
+      </div>
+    </section>
+
+    <section id="features" class="features section">
+      <h2 class="section-title">Core <span class="accent">Features</span></h2>
+      <div class="card-container">
+        
+        <div class="glass-card tilt-card">
+          <div class="card-content">
+            <div class="icon">🚀</div>
+            <h3>Blazing Fast</h3>
+            <p>Optimized for ultimate performance using pure vanilla JavaScript. Zero bloat, instant loading times.</p>
+          </div>
+        </div>
+
+        <div class="glass-card tilt-card">
+          <div class="card-content">
+            <div class="icon">🧊</div>
+            <h3>3D Interfaces</h3>
+            <p>Interactive spatial shadows, futuristic deep glass reflections, and smooth tilt effects on hover.</p>
+          </div>
+        </div>
+
+        <div class="glass-card tilt-card">
+          <div class="card-content">
+            <div class="icon">🔒</div>
+            <h3>Secure Local Auth</h3>
+            <p>A completely frontend-simulated validation and login flow powered purely by local storage algorithms.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Placeholder Sections for Navigation -->
+    <section id="services" class="section">
+      <h2 class="section-title">Our <span class="accent">Services</span></h2>
+      <p style="text-align: center; max-width: 600px; margin: 0 auto;">Offering high-end UI/UX design, fully responsive frontend systems, and secure localized authentication modules.</p>
+    </section>
+
+    <section id="contact" class="section">
+      <h2 class="section-title">Get In <span class="accent">Touch</span></h2>
+      <p style="text-align: center; max-width: 600px; margin: 0 auto;">Ready to step into the future? Establish a connection with our recruitment division today.</p>
+    </section>
+
+    <section id="dashboard" class="dashboard section" style="display: none;">
+      <h2 class="section-title">Your <span class="accent">Dashboard</span></h2>
+      <div class="glass-card dashboard-card tilt-card" style="margin: 0 auto;">
+        <div class="card-content">
+          <h3>Welcome back, <span id="dash-username" class="accent"></span>!</h3>
+          <p>This is a protected route. Only securely authenticated users are granted access to this high-clearance zone.</p>
+          <div style="margin-top: 2rem;">
+            <div class="status-bar">
+              <span>System Status:</span>
+              <span class="accent">ONLINE</span>
+            </div>
+            <div class="status-bar">
+              <span>Clearance Level:</span>
+              <span class="accent">PLATINUM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2 class="section-title">About <span class="accent">Us</span></h2>
+      <p style="text-align: center; max-width: 600px; margin: 0 auto;">We are pioneers in the digital frontier, crafting next-generation web experiences using pure, unadulterated code.</p>
+    </section>
+  </main>
+
+  <!-- Auth Modals -->
+  <div id="auth-modal" class="modal-overlay">
+    <div class="modal-content glass-card">
+      <button class="close-btn">&times;</button>
+      
+      <!-- Login Form -->
+      <div class="form-container" id="login-form-container">
+        <h2>Login <span class="accent">Portal</span></h2>
+        <p class="error-msg" id="login-error"></p>
+        <form id="login-form">
+          <div class="input-group">
+            <input type="email" id="login-email" required placeholder=" ">
+            <label>Email Address</label>
+            <div class="input-glow"></div>
+          </div>
+          <div class="input-group">
+            <input type="password" id="login-password" required placeholder=" ">
+            <label>Password</label>
+            <div class="input-glow"></div>
+          </div>
+          <button type="submit" class="btn glow-btn full-width">Login</button>
+        </form>
+        <div class="social-login">
+          <p>Or continue with</p>
+          <div class="social-buttons">
+            <button class="social-btn" onclick="socialPopup('Google')"><i class="fa-brands fa-google"></i></button>
+            <button class="social-btn" onclick="socialPopup('Facebook')"><i class="fa-brands fa-facebook-f"></i></button>
+            <button class="social-btn" onclick="socialPopup('Apple')"><i class="fa-brands fa-apple"></i></button>
+          </div>
+        </div>
+        <p class="switch-form">Don't have an account? <a href="#" id="switch-to-signup">Sign up</a></p>
+      </div>
+
+      <!-- Signup Form -->
+      <div class="form-container" id="signup-form-container" style="display: none;">
+        <h2>Sign <span class="accent">Up</span></h2>
+        <p class="error-msg" id="signup-error"></p>
+        <form id="signup-form">
+          <div class="input-group">
+            <input type="text" id="signup-name" required placeholder=" ">
+            <label>Username</label>
+            <div class="input-glow"></div>
+          </div>
+          <div class="input-group">
+            <input type="email" id="signup-email" required placeholder=" ">
+            <label>Email Address</label>
+            <div class="input-glow"></div>
+          </div>
+          <div class="input-group">
+            <input type="password" id="signup-password" required placeholder=" ">
+            <label>Password</label>
+            <div class="input-glow"></div>
+          </div>
+          <button type="submit" class="btn glow-btn full-width">Sign Up</button>
+        </form>
+        <div class="social-login">
+          <p>Or continue with</p>
+          <div class="social-buttons">
+            <button class="social-btn" onclick="socialPopup('Google')"><i class="fa-brands fa-google"></i></button>
+            <button class="social-btn" onclick="socialPopup('Facebook')"><i class="fa-brands fa-facebook-f"></i></button>
+            <button class="social-btn" onclick="socialPopup('Apple')"><i class="fa-brands fa-apple"></i></button>
+          </div>
+        </div>
+        <p class="switch-form">Already have an account? <a href="#" id="switch-to-login">Login</a></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="glass-footer">
+      <div class="logo" style="font-size: 1.2rem; margin-bottom: 0.5rem;">NEON<span class="accent">X</span></div>
+      <p>&copy; 2026 Developed with pure code and futuristic visions.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
