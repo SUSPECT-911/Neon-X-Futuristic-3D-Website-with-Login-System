@@ -4,7 +4,7 @@ Futuristic 3D Website with Login System (HTML, CSS, JS)
 ---
 
 ## 🌐 Live Demo  
-🔗 https://suspect-911.github.io/Neon-X-Futuristic-3D-Website-with-Login-System/
+🔗 https://nageshl-12.github.io/Neon-X-Futuristic-3D-Website-with-Login-System/
 
 ---
 
